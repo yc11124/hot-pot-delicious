@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>川魚堂 AI 社群產文神器｜922 則好評一鍵變 4 平台素材</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#161412',
+                        surface: '#221E1B',
+                        surfaceHover: '#2C2723',
+                        borderWarm: '#3A322C',
+                        amberGold: '#E8A838',
+                        amberGoldHover: '#F2B84B',
+                        terracotta: '#D96B43',
+                        cream: '#F5EFE6',
+                        mutedWarm: '#B8ADA0',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #161412;
+            color: #F5EFE6;
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #161412;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3A322C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D96B43;
+        }
+        /* 微妙暖光背景 */
+        .warm-glow {
+            background: radial-gradient(circle at 15% 0%, rgba(232, 168, 56, 0.08) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 10%, rgba(217, 107, 67, 0.08) 0%, transparent 40%);
+        }
+        /* 勾選標籤動畫 */
+        .tag-checkbox:checked + label {
+            background-color: rgba(232, 168, 56, 0.16);
+            border-color: #E8A838;
+            color: #F2B84B;
+        }
+        .tag-checkbox:checked + label .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="warm-glow min-h-screen flex flex-col">
+
+    <!-- 複製成功 Toast 提示框 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="bg-amberGold text-midnight font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-sm sm:text-base">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toastText">已複製文案！可直接貼上使用</span>
+        </div>
+    </div>
+
+    <!-- 1. 頂部標題區 -->
+    <header class="border-b border-borderWarm bg-surface/80 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amberGold to-terracotta flex items-center justify-center shadow-lg shrink-0">
+                    <!-- 火鍋熱氣圖示 SVG -->
+                    <svg class="w-7 h-7 text-midnight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 13h16v2a6 6 0 01-6 6h-4a6 6 0 01-6-6v-2z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2 13h20"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 9c0-1.5 1-2 1-3.5S9 3 9 3"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 9c0-1.5 1-2 1-3.5S13 3 13 3"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 9c0-1.5 1-2 1-3.5S17 3 17 3"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-xl sm:text-2xl font-black tracking-wide text-cream">川魚堂 藥膳火鍋</h1>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-terracotta/20 text-terracotta border border-terracotta/40">AI 社群產文神器</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-mutedWarm mt-0.5">
+                        922 則 Google 好評 <span class="text-amberGold font-bold">➔</span> 一鍵變 4 平台社群素材 &amp; Reels 腳本
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs sm:text-sm text-mutedWarm bg-midnight/60 px-3.5 py-2 rounded-xl border border-borderWarm self-start sm:self-auto">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>專為 Jason 設計｜零程式碼・每週 15 分鐘</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- 2. 左側 / 上方「輸入區」 (5 cols) -->
+            <section class="lg:col-span-5 bg-surface rounded-3xl border border-borderWarm p-5 sm:p-6 shadow-xl">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg sm:text-xl font-bold text-cream flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-amberGold/15 text-amberGold flex items-center justify-center text-sm font-black">1</span>
+                        輸入好評或食材筆記
+                    </h2>
+                    <span class="text-xs text-mutedWarm">Step 1 / 2</span>
+                </div>
+
+                <!-- 快速帶入真實特色好評範例 -->
+                <div class="mb-4">
+                    <p class="text-xs sm:text-sm text-mutedWarm mb-2.5 font-medium">快速帶入川魚堂真實特色好評範例：</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2">
+                        <button type="button" onclick="loadExample('herbal')" class="example-btn text-left px-3.5 py-2.5 rounded-xl bg-midnight border border-borderWarm hover:border-amberGold/60 hover:bg-surfaceHover transition flex items-center justify-between group">
+                            <span class="text-sm font-medium text-cream group-hover:text-amberGold transition">🍲 養生藥膳湯底</span>
+                            <span class="text-xs text-mutedWarm group-hover:text-amberGold">帶入 →</span>
+                        </button>
+                        <button type="button" onclick="loadExample('mongolian')" class="example-btn text-left px-3.5 py-2.5 rounded-xl bg-midnight border border-borderWarm hover:border-amberGold/60 hover:bg-surfaceHover transition flex items-center justify-between group">
+                            <span class="text-sm font-medium text-cream group-hover:text-amberGold transition">🥛 大漢蒙古奶香 + 店貓酒酒</span>
+                            <span class="text-xs text-mutedWarm group-hover:text-amberGold">帶入 →</span>
+                        </button>
+                        <button type="button" onclick="loadExample('spicy')" class="example-btn text-left px-3.5 py-2.5 rounded-xl bg-midnight border border-borderWarm hover:border-amberGold/60 hover:bg-surfaceHover transition flex items-center justify-between group">
+                            <span class="text-sm font-medium text-cream group-hover:text-amberGold transition">🌶️ 天香麻辣不用牛油 + 寵物友善</span>
+                            <span class="text-xs text-mutedWarm group-hover:text-amberGold">帶入 →</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 文字框 -->
+                <div class="mb-5">
+                    <label for="reviewInput" class="block text-sm font-medium text-mutedWarm mb-2">
+                        貼上 Google 地圖好評，或這週想主打的時令食材：
+                    </label>
+                    <textarea id="reviewInput" rows="4" class="w-full rounded-2xl bg-midnight border border-borderWarm focus:border-amberGold focus:ring-2 focus:ring-amberGold/20 text-cream placeholder-mutedWarm/50 p-4 text-sm sm:text-base leading-relaxed outline-none transition resize-y" placeholder="例如：下班超過十點半不知道吃什麼，走進秀朗橋站旁邊這家小店，藥膳湯頭喝起來溫潤不燥熱..."></textarea>
+                </div>
+
+                <!-- 主打重點勾選標籤 -->
+                <div class="mb-6">
+                    <p class="text-sm font-medium text-mutedWarm mb-2.5">勾選這次想帶入的主打重點（預設全選）：</p>
+                    <div class="flex flex-wrap gap-2">
+                        <div>
+                            <input type="checkbox" id="tag-limit" class="tag-checkbox hidden" value="每日限量 20 鍋" checked>
+                            <label for="tag-limit" class="cursor-pointer select-none inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-borderWarm bg-midnight text-xs sm:text-sm text-mutedWarm transition hover:border-amberGold/50">
+                                <span class="check-icon opacity-0 scale-75 transition text-amberGold font-bold">✓</span>
+                                每日限量 20 鍋
+                            </label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="tag-mrt" class="tag-checkbox hidden" value="捷運秀朗橋站步行 4 分鐘" checked>
+                            <label for="tag-mrt" class="cursor-pointer select-none inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-borderWarm bg-midnight text-xs sm:text-sm text-mutedWarm transition hover:border-amberGold/50">
+                                <span class="check-icon opacity-0 scale-75 transition text-amberGold font-bold">✓</span>
+                                捷運秀朗橋站步行 4 分鐘
+                            </label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="tag-hours" class="tag-checkbox hidden" value="營業至凌晨 01:00（週三公休）" checked>
+                            <label for="tag-hours" class="cursor-pointer select-none inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-borderWarm bg-midnight text-xs sm:text-sm text-mutedWarm transition hover:border-amberGold/50">
+                                <span class="check-icon opacity-0 scale-75 transition text-amberGold font-bold">✓</span>
+                                營業至凌晨 01:00（週三公休）
+                            </label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="tag-pet" class="tag-checkbox hidden" value="寵物友善／店貓酒酒" checked>
+                            <label for="tag-pet" class="cursor-pointer select-none inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-borderWarm bg-midnight text-xs sm:text-sm text-mutedWarm transition hover:border-amberGold/50">
+                                <span class="check-icon opacity-0 scale-75 transition text-amberGold font-bold">✓</span>
+                                寵物友善／店貓酒酒
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 主按鈕 -->
+                <button type="button" id="generateBtn" onclick="generateContent()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amberGold to-terracotta hover:from-amberGoldHover hover:to-terracotta text-midnight font-black text-base sm:text-lg shadow-lg shadow-terracotta/20 active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <span>一鍵生成 4 平台發文素材</span>
+                </button>
+                <p class="text-center text-xs text-mutedWarm/80 mt-3">
+                    ※ 原型展示：點擊後即時產生結構化文案與分鏡，免等 API、零成本
+                </p>
+            </section>
+
+            <!-- 3. 右側 / 下方「生成結果區」 (7 cols) -->
+            <section class="lg:col-span-7 bg-surface rounded-3xl border border-borderWarm p-5 sm:p-6 shadow-xl flex flex-col">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg sm:text-xl font-bold text-cream flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-terracotta/20 text-terracotta flex items-center justify-center text-sm font-black">2</span>
+                        生成結果（4 大平台）
+                    </h2>
+                    <span id="statusBadge" class="text-xs px-3 py-1 rounded-full bg-midnight border border-borderWarm text-amberGold font-medium self-start sm:self-auto">
+                        已載入預設範例：養生藥膳湯底
+                    </span>
+                </div>
+
+                <!-- 4 個分頁 Tab -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5 bg-midnight p-1.5 rounded-2xl border border-borderWarm" role="tablist">
+                    <button type="button" onclick="switchTab('ig')" id="tab-ig" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition bg-surface text-amberGold shadow">
+                        📸 IG 5頁輪播
+                    </button>
+                    <button type="button" onclick="switchTab('reels')" id="tab-reels" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-mutedWarm hover:text-cream">
+                        🎬 30秒短影音
+                    </button>
+                    <button type="button" onclick="switchTab('fb')" id="tab-fb" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-mutedWarm hover:text-cream">
+                        💬 FB/Threads
+                    </button>
+                    <button type="button" onclick="switchTab('line')" id="tab-line" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-mutedWarm hover:text-cream">
+                        💚 LINE 推播
+                    </button>
+                </div>
+
+                <!-- 結果顯示容器 -->
+                <div id="resultContainer" class="flex-1 fade-in">
+                    <!-- 內容將由 JS 動態渲染 -->
+                </div>
+            </section>
+        </div>
+
+        <!-- 4. 底部「老闆使用小抄」 -->
+        <section class="mt-8 bg-surface/90 rounded-3xl border border-borderWarm p-5 sm:p-7 shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <h3 class="text-base sm:text-lg font-bold text-amberGold flex items-center gap-2">
+                    <span>📋</span> 老闆使用小抄：每週只需 15 分鐘
+                </h3>
+                <span class="text-xs text-mutedWarm">不需要會寫程式，備料空檔就能搞定一週社群</span>
+            </div>
+
+            <!-- 4 步驟流程 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                <div class="bg-midnight/80 border border-borderWarm rounded-2xl p-4">
+                    <div class="text-xs font-bold text-terracotta mb-1">步驟 1（2 分鐘）</div>
+                    <div class="font-bold text-cream text-sm sm:text-base mb-1">貼好評</div>
+                    <p class="text-xs text-mutedWarm leading-relaxed">打開 Google 地圖複製 1 則近期客人真實好評，或打下本週新進蔬菜。</p>
+                </div>
+                <div class="bg-midnight/80 border border-borderWarm rounded-2xl p-4">
+                    <div class="text-xs font-bold text-terracotta mb-1">步驟 2（3 分鐘）</div>
+                    <div class="font-bold text-cream text-sm sm:text-base mb-1">檢查語氣</div>
+                    <p class="text-xs text-mutedWarm leading-relaxed">一鍵生成 4 平台文案後，快速瞄一眼有沒有符合平常跟熟客聊天的語氣。</p>
+                </div>
+                <div class="bg-midnight/80 border border-borderWarm rounded-2xl p-4">
+                    <div class="text-xs font-bold text-terracotta mb-1">步驟 3（7 分鐘）</div>
+                    <div class="font-bold text-cream text-sm sm:text-base mb-1">套 Canva / 拍 3 段短片</div>
+                    <p class="text-xs text-mutedWarm leading-relaxed">輪播字貼進固定公版；短影音照分鏡用手機拍湯滾、下料、店貓各 5 秒。</p>
+                </div>
+                <div class="bg-midnight/80 border border-borderWarm rounded-2xl p-4">
+                    <div class="text-xs font-bold text-terracotta mb-1">步驟 4（3 分鐘）</div>
+                    <div class="font-bold text-cream text-sm sm:text-base mb-1">Meta 排程</div>
+                    <p class="text-xs text-mutedWarm leading-relaxed">用免費 Meta Business Suite 一次排好 IG 與 FB，晚上專心顧店煮鍋。</p>
+                </div>
+            </div>
+
+            <!-- 保留人工審核 3 原則 -->
+            <div class="border-t border-borderWarm pt-4 flex flex-col md:flex-row md:items-center gap-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-cream bg-terracotta/20 border border-terracotta/40 px-3 py-1 rounded-lg self-start shrink-0">
+                    保留人工審核的 3 個原則
+                </span>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs sm:text-sm text-mutedWarm flex-1">
+                    <div class="flex items-start gap-2">
+                        <span class="text-amberGold font-bold">01</span>
+                        <span><strong class="text-cream">不浮誇：</strong>AI 若寫太像廣告詞就刪掉，守住深夜小店的真誠感。</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-amberGold font-bold">02</span>
+                        <span><strong class="text-cream">用實拍圖：</strong>堅持用店內真實湯底與店貓酒酒照片，不讓客人覺得圖文不符。</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-amberGold font-bold">03</span>
+                        <span><strong class="text-cream">依當日備料決定主打：</strong>今天哪鍋賣最快、天氣冷不冷，仍由 Jason 親自拍板。</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="border-t border-borderWarm py-5 mt-8 text-center text-xs text-mutedWarm">
+        <p>川魚堂 藥膳火鍋（新北市中和區自立路 58 巷 2 號）｜AI 實戰提案互動原型</p>
+    </footer>
+
+    <script>
+        // 3 個真實特色好評範例資料
+        const EXAMPLES = {
+            herbal: {
+                key: 'herbal',
+                label: '養生藥膳湯底',
+                soupName: '養生藥膳',
+                soupFeature: '老師傅傳承自熬湯底，中藥香氣溫潤順口、完全不燥熱，喝完嘴裡會回甘，冬天或加班到深夜來一鍋真的超療癒。',
+                review: '加班到晚上十一點多不知道吃什麼，剛好看到秀朗橋站旁邊這家還亮著燈。點了養生藥膳個人鍋，湯頭喝起來溫潤不燥熱、沒有厚重中藥苦味，連平常不太喝藥膳湯的我都差點見底！老闆人很親切，一個人來吃吧台也非常自在。',
+                shortHook: '凌晨 12 點在中和，喝得到「不燥熱」的自熬藥膳湯？',
+                shotIdea: '手機靠近拍藥膳湯底冒出熱氣滾動的畫面（約 6 秒）',
+                lineHighlight: '今晚氣溫轉涼，自熬「養生藥膳湯」喝完身體直接暖起來。'
+            },
+            mongolian: {
+                key: 'mongolian',
+                label: '大漢蒙古奶香 + 店貓酒酒',
+                soupName: '大漢蒙古（奶香）',
+                soupFeature: '自熬白湯融合淡淡奶香與蒙古香料，滑順不膩口，煮高麗菜跟肉片超搭，不用沾醬就非常夠味。',
+                review: '大漢蒙古奶香鍋一端上來就超香，奶味剛剛好不會膩，涮肉片完全不用沾醬！而且店裡超溫暖，還有可愛的店貓「酒酒」陪吃飯，對寵物友善真的大加分。營業到凌晨一點，根本是我跟朋友的宵夜秘密基地。',
+                shortHook: '中和人的深夜秘密基地！奶香火鍋＋店貓酒酒陪吃飯',
+                shotIdea: '先拍店貓「酒酒」在店內悠閒走動或眨眼的可愛特寫（約 5 秒）',
+                lineHighlight: '香濃不膩的「大漢蒙古奶香鍋」，今晚還有店貓酒酒坐鎮等你來撸！'
+            },
+            spicy: {
+                key: 'spicy',
+                label: '天香麻辣不用牛油 + 寵物友善',
+                soupName: '天香麻辣（不用牛油）',
+                soupFeature: '不吃牛的朋友也能放心大口吃！特別選用不用牛油的自熬麻辣湯底，麻香帶勁、順口不鎖喉，喝了也不會有負擔。',
+                review: '終於找到不用牛油的麻辣鍋了！我本身不吃牛，很多麻辣鍋都沒辦法吃，川魚堂的天香麻辣超香超順口，辣度很舒服不會隔天不舒服。帶家裡毛孩一起來也很友善，小小一間 12 個座位但氣氛超級好。',
+                shortHook: '不吃牛也能爽吃麻辣鍋？這家不用牛油的自熬麻辣太香了',
+                shotIdea: '拍天香麻辣湯底紅亮色澤＋夾起涮熟肉片滴湯的慢動作（約 6 秒）',
+                lineHighlight: '想吃辣又怕牛油？我們家的「天香麻辣」完全不用牛油，不吃牛也能放心開鍋！'
+            }
+        };
+
+        let currentExampleKey = 'herbal';
+        let currentTab = 'ig';
+        let generatedData = {};
+
+        // 取得目前勾選的主打重點標籤
+        function getSelectedTags() {
+            const checkboxes = document.querySelectorAll('.tag-checkbox:checked');
+            return Array.from(checkboxes).map(cb => cb.value);
+        }
+
+        // 載入範例到輸入框
+        function loadExample(key) {
+            currentExampleKey = key;
+            const ex = EXAMPLES[key];
+            document.getElementById('reviewInput').value = ex.review;
+            document.getElementById('statusBadge').textContent = `已帶入範例：${ex.label}`;
+            generateContent(false);
+            showToast(`已帶入「${ex.label}」範例並更新文案`);
+        }
+
+        // 根據輸入內容與標籤產生 4 平台文案
+        function generateContent(showNotification = true) {
+            const rawReview = document.getElementById('reviewInput').value.trim();
+            const tags = getSelectedTags();
+            const ex = EXAMPLES[currentExampleKey] || EXAMPLES.herbal;
+            const reviewText = rawReview || ex.review;
+
+            // 整理標籤文字
+            const hasLimit = tags.includes('每日限量 20 鍋');
+            const hasMrt = tags.includes('捷運秀朗橋站步行 4 分鐘');
+            const hasHours = tags.includes('營業至凌晨 01:00（週三公休）');
+            const hasPet = tags.includes('寵物友善／店貓酒酒');
+
+            const infoBullets = [];
+            if (hasMrt) infoBullets.push('🚇 捷運秀朗橋站 2 號出口步行約 4 分鐘');
+            if (hasHours) infoBullets.push('🌙 營業時間 17:00–01:00（週三公休）');
+            if (hasLimit) infoBullets.push('🍲 三種自熬湯底每日各限量 20 鍋');
+            if (hasPet) infoBullets.push('🐾 寵物友善餐廳，幸運的話還有店貓「酒酒」陪吃');
+
+            const infoTextBlock = infoBullets.length > 0
+                ? infoBullets.join('\n')
+                : '📍 新北市中和區自立路 58 巷 2 號（個人鍋 / 個人鴛鴦鍋 / 外帶）';
+
+            // 1. IG 5 頁輪播圖文案
+            const igSlides = [
+                {
+                    page: '第 1 頁｜吸睛封面',
+                    text: `${ex.shortHook}\n\nGoogle 4.7 ★（922 則好評）\n藏在中和巷弄裡的深夜個人鍋 🍲`
+                },
+                {
+                    page: '第 2 頁｜顧客真實評價',
+                    text: `「${reviewText.length > 78 ? reviewText.slice(0, 78) + '…' : reviewText}」\n\n—— 來自 Google 地圖 4.7 顆星真實回饋`
+                },
+                {
+                    page: '第 3 頁｜湯底特色',
+                    text: `本週主打：【${ex.soupName}】\n${ex.soupFeature}\n${hasLimit ? '※ 每日各湯底限量 20 鍋，賣完明天請早' : ''}`
+                },
+                {
+                    page: '第 4 頁｜交通與限量資訊',
+                    text: `川魚堂 藥膳火鍋（新北中和）\n${infoTextBlock}\n席次含吧台約 12 席，一人開鍋也很自在。`
+                },
+                {
+                    page: '第 5 頁｜導流呼籲 CTA',
+                    text: `今晚想喝一碗會回甘的熱湯嗎？\n\n👉 先「收藏」這篇，宵夜不怕找不到店\n👉 點主頁連結直接用 iCHEF 線上點餐外帶`
+                }
+            ];
+
+            const igFullCopy = igSlides.map(s => `【${s.page}】\n${s.text}`).join('\n\n---\n\n') +
+                `\n\n#川魚堂 #中和美食 #中和火鍋 #秀朗橋站 #深夜食堂 #個人鍋` + (hasPet ? ' #中和寵物友善 #店貓' : '');
+
+            // 2. 30 秒 Reels / Shorts 短影音腳本
+            const reelsRows = [
+                { sec: '0–3 秒', shot: '凌晨亮著暖光燈的店門口，或熱騰騰湯底特寫（一定要第一秒有動態）', caption: `${ex.shortHook}` },
+                { sec: '3–10 秒', shot: ex.shotIdea, caption: `很多人來過一次就回不去的\n就是這鍋「${ex.soupName}」` },
+                { sec: '10–18 秒', shot: '夾起剛涮好的肉片或蔬菜，背景帶到 12 席吧台溫馨氛圍', caption: `客人真實留言：\n「${reviewText.slice(0, 32)}…」` },
+                { sec: '18–25 秒', shot: hasPet ? '拍店貓酒酒互動 2 秒＋菜單/湯底一字排開' : '拍個人鴛鴦鍋＋出餐送到吧台的畫面', caption: `${tags.slice(0, 2).join('｜') || '自熬湯底・個人鍋・外帶'}` },
+                { sec: '25–30 秒', shot: '老闆微笑端鍋或對鏡頭輕揮手（停在最溫暖的一幕）', caption: `捷運秀朗橋站走 4 分鐘\n今晚等你來喝口熱湯` }
+            ];
+
+            const reelsFullCopy = `【川魚堂 30 秒 Reels / Shorts 短影音腳本】\n主題：${ex.soupName} × Google 好評\n\n` +
+                reelsRows.map(r => `[${r.sec}]\n畫面：${r.shot}\n字幕/口白：${r.caption.replace(/\n/g, ' ')}`).join('\n\n');
+
+            // 3. FB / Threads 深夜食堂貼文
+            const fbText = `最近忙到比較晚，有時候滑 Google 評價看到客人寫下這段話，站在吧台後面熬湯的時候都會默默笑出來：\n\n「${reviewText}」\n\n謝謝每一位走進自立路 58 巷的朋友。\n其實川魚堂就是一間只有 12 個位子的小店，白天備料、晚上煮鍋，沒有華麗的裝潢，只想把老師傅留下來的三種湯底好好熬完。\n\n今天這鍋【${ex.soupName}】依然準時上爐，想喝熱湯、想一個人安靜吃頓飯，或下班需要被療癒一下，門都還開著，歡迎來坐。\n\n${infoTextBlock}\n📍 新北市中和區自立路 58 巷 2 號`;
+
+            // 4. LINE 官方帳號推播
+            const lineText = `【川魚堂今晚開鍋囉 🍲】\n\n${ex.lineHighlight}\n\n有客人最近留言說：「${reviewText.slice(0, 40)}…」看到真的很暖心！\n\n提醒大家：\n${hasLimit ? '・三種自熬湯底每日各限量 20 鍋，晚來可能就完售囉\n' : ''}${hasHours ? '・今晚營業至凌晨 01:00（週三公休）\n' : ''}${hasPet ? '・店內寵物友善，歡迎帶毛孩一起來\n' : ''}\n想先卡位或回家吹冷氣吃鍋的朋友，直接點下方連結先用 iCHEF 線上點餐外帶最省時 👇`;
+
+            generatedData = {
+                ig: { slides: igSlides, copyText: igFullCopy },
+                reels: { rows: reelsRows, copyText: reelsFullCopy },
+                fb: { text: fbText, copyText: fbText },
+                line: { text: lineText, copyText: lineText + '\n\niCHEF 線上點餐：https://shop.ichefpos.com/store/mGwgwyVS/ordering' }
+            };
+
+            if (rawReview && !Object.values(EXAMPLES).some(e => e.review === rawReview)) {
+                document.getElementById('statusBadge').textContent = '已根據你的自訂文字生成';
+            }
+
+            renderTab(currentTab);
+            if (showNotification) {
+                showToast('已一鍵生成 4 平台發文素材！');
+            }
+        }
+
+        // 切換 Tab
+        function switchTab(tabKey) {
+            currentTab = tabKey;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-surface', 'text-amberGold', 'shadow');
+                btn.classList.add('text-mutedWarm');
+            });
+            const activeBtn = document.getElementById(`tab-${tabKey}`);
+            activeBtn.classList.add('bg-surface', 'text-amberGold', 'shadow');
+            activeBtn.classList.remove('text-mutedWarm');
+
+            renderTab(tabKey);
+        }
+
+        // 渲染目前 Tab 內容
+        function renderTab(tabKey) {
+            const container = document.getElementById('resultContainer');
+            container.classList.remove('fade-in');
+            void container.offsetWidth; // 觸發重繪以重啟動畫
+            container.classList.add('fade-in');
+
+            if (tabKey === 'ig') {
+                const { slides, copyText } = generatedData.ig;
+                container.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <p class="text-xs sm:text-sm text-mutedWarm">建議套用固定 Canva 輪播公版，每週換字即可吸引未追蹤新客。</p>
+                        <button type="button" onclick="copyByKey('ig')" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amberGold/15 hover:bg-amberGold/25 text-amberGold border border-amberGold/40 text-xs sm:text-sm font-bold transition cursor-pointer">
+                            <span>📋</span> 一鍵複製文案
+                        </button>
+                    </div>
+                    <div class="space-y-3">
+                        ${slides.map(s => `
+                            <div class="bg-midnight/90 border border-borderWarm rounded-2xl p-4">
+                                <div class="text-xs font-bold text-terracotta mb-1.5">${s.page}</div>
+                                <div class="text-sm text-cream whitespace-pre-line leading-relaxed">${escapeHtml(s.text)}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (tabKey === 'reels') {
+                const { rows } = generatedData.reels;
+                container.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <p class="text-xs sm:text-sm text-mutedWarm">照著表格式分鏡，用手機隨手拍 3–5 段短素材即可剪成短影音。</p>
+                        <button type="button" onclick="copyByKey('reels')" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amberGold/15 hover:bg-amberGold/25 text-amberGold border border-amberGold/40 text-xs sm:text-sm font-bold transition cursor-pointer">
+                            <span>📋</span> 一鍵複製腳本
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto rounded-2xl border border-borderWarm bg-midnight/90">
+                        <table class="w-full text-left border-collapse min-w-[520px]">
+                            <thead>
+                                <tr class="border-b border-borderWarm bg-surfaceHover/50 text-xs text-amberGold">
+                                    <th class="py-3 px-4 font-bold w-24">秒數</th>
+                                    <th class="py-3 px-4 font-bold w-5/12">手機實拍畫面建議</th>
+                                    <th class="py-3 px-4 font-bold">口白 / 螢幕大字字幕</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-borderWarm text-sm">
+                                ${rows.map(r => `
+                                    <tr class="hover:bg-surface/40 transition">
+                                        <td class="py-3.5 px-4 font-bold text-terracotta align-top whitespace-nowrap">${r.sec}</td>
+                                        <td class="py-3.5 px-4 text-mutedWarm align-top leading-relaxed">${escapeHtml(r.shot)}</td>
+                                        <td class="py-3.5 px-4 text-cream font-medium align-top whitespace-pre-line leading-relaxed">${escapeHtml(r.caption)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (tabKey === 'fb') {
+                const { text } = generatedData.fb;
+                container.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <p class="text-xs sm:text-sm text-mutedWarm">口語、接地氣，像晚上在吧台跟中和鄰居聊天的語氣。</p>
+                        <button type="button" onclick="copyByKey('fb')" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amberGold/15 hover:bg-amberGold/25 text-amberGold border border-amberGold/40 text-xs sm:text-sm font-bold transition cursor-pointer">
+                            <span>📋</span> 一鍵複製文案
+                        </button>
+                    </div>
+                    <div class="bg-midnight/90 border border-borderWarm rounded-2xl p-5">
+                        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-borderWarm">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amberGold to-terracotta flex items-center justify-center text-midnight font-black text-sm">川</div>
+                            <div>
+                                <div class="text-sm font-bold text-cream">川魚堂 藥膳火鍋</div>
+                                <div class="text-xs text-mutedWarm">剛剛 · 深夜食堂隨筆</div>
+                            </div>
+                        </div>
+                        <div class="text-sm sm:text-base text-cream whitespace-pre-line leading-loose">${escapeHtml(text)}</div>
+                    </div>
+                `;
+            } else if (tabKey === 'line') {
+                const { text } = generatedData.line;
+                container.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <p class="text-xs sm:text-sm text-mutedWarm">精簡好讀＋限量提醒，直接導流熟客使用 iCHEF 線上點餐。</p>
+                        <button type="button" onclick="copyByKey('line')" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amberGold/15 hover:bg-amberGold/25 text-amberGold border border-amberGold/40 text-xs sm:text-sm font-bold transition cursor-pointer">
+                            <span>📋</span> 一鍵複製文案
+                        </button>
+                    </div>
+                    <div class="bg-[#1B2420] border border-emerald-900/60 rounded-2xl p-5 max-w-xl mx-auto">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            <span class="text-xs font-bold text-emerald-300">LINE 官方帳號預覽</span>
+                        </div>
+                        <div class="bg-surface border border-borderWarm rounded-2xl rounded-tl-sm p-4 shadow-md">
+                            <div class="text-sm text-cream whitespace-pre-line leading-relaxed mb-4">${escapeHtml(text)}</div>
+                            <a href="https://shop.ichefpos.com/store/mGwgwyVS/ordering" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-midnight font-black text-sm transition">
+                                <span>🍲</span> 前往 iCHEF 線上點餐 / 外帶預約
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // 一鍵複製（使用 document.execCommand 以確保 iframe 相容）
+        function copyByKey(key) {
+            const textToCopy = generatedData[key]?.copyText || '';
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('複製成功！已存入剪貼簿');
+            } catch (err) {
+                showToast('複製失敗，請手動選取文字複製');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 顯示 Toast
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2200);
+        }
+
+        // XSS 防護
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // 初始化載入預設範例
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('reviewInput').value = EXAMPLES.herbal.review;
+            generateContent(false);
+        });
+    </script>
+</body>
+</html>
